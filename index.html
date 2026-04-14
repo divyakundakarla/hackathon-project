@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReLaunchHer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="hero">
+  <img src="images/hero.jpg" class="hero-img">
+  <div class="hero-text">
+    <h1>ReLaunchHer</h1>
+    <h2>AI Career Re-Entry Assistant for Women</h2>
+    <p>
+    Empowering women to confidently return to the workforce after career breaks
+    through AI-based skill gap analysis and personalized learning.
+    </p>
+    <button onclick="document.getElementById('career-form').scrollIntoView({behavior:'smooth'})">
+      Start Your Journey
+    </button>
+  </div>
+</div>
+</header>
+
+<section>
+<h2 class="section-title">Our Key Features</h2>
+
+<div class="features">
+<div class="card"><h3>Skill Gap Analysis</h3></div>
+<div class="card"><h3>Learning Roadmap</h3></div>
+<div class="card"><h3>Career Suggestions</h3></div>
+<div class="card"><h3>Interview Preparation</h3></div>
+</div>
+</section>
+
+<section id="career-form">
+<h2 class="section-title">Career Re-Entry Form</h2>
+
+<div class="form-container">   
+
+<form id="careerForm">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="text" id="role" placeholder="Previous Role" required>
+<input type="number" id="experience" placeholder="Experience (years)" required>
+<input type="number" id="gap" placeholder="Career Gap (years)" required>
+
+<select id="domainCategory" onchange="updateDomains()" required>
+<option value="">Select Domain</option>
+<option value="tech">Tech</option>
+<option value="nontech">Non-Tech</option>
+<option value="creative">Creative</option>
+</select>
+
+<select id="career" required>
+<option value="">Select Role</option>
+</select>
+
+<textarea id="skills" placeholder="Enter your skills"></textarea>
+
+<button type="submit">Generate Roadmap</button>
+
+</form>
+</div>
+
+<div id="result"></div>
+</section>
+
+<footer>
+© 2026 ReLaunchHer
+</footer>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+
+<script>
+function updateDomains(){
+const category = document.getElementById("domainCategory").value;
+const rolesDropdown = document.getElementById("career");
+
+rolesDropdown.innerHTML = '<option value="">Select Role</option>';
+
+let roles = [];
+
+if(category === "tech"){
+roles = ["Frontend Developer","Backend Developer","Data Analyst"];
+}
+else if(category === "nontech"){
+roles = ["HR","Manager"];
+}
+else if(category === "creative"){
+roles = ["Designer","Content Creator"];
+}
+
+roles.forEach(role=>{
+let option=document.createElement("option");
+option.value=role;
+option.text=role;
+rolesDropdown.appendChild(option);
+});
+}
+</script>
+
+<!-- BOTPRESS CHATBOT-->
+<script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+<script src="https://files.bpcontent.cloud/2026/04/03/11/20260403113250-1S25IT8B.js" defer></script>
+
+</body>
+</html>
